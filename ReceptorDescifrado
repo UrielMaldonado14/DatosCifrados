@@ -1,0 +1,29 @@
+// Arduino NANO - Receptor con descifrado XOR
+const byte clave = 7; // misma clave que en el emisor
+
+void setup() {
+  Serial.begin(9600);
+  Serial.println("Esperando datos cifrados...");
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    byte datoCifrado = Serial.read();
+    
+    // Descifrar con XOR
+    byte datoOriginal = datoCifrado ^ clave;
+    
+    // Mostrar resultados
+    Serial.print("Dato cifrado recibido: ");
+    Serial.println(datoCifrado);
+    Serial.print("Dato desencriptado: ");
+    Serial.println(datoOriginal);
+    
+    // Mostrar bits individuales (los 4 bits originales)
+    Serial.print("Bits originales: ");
+    for (int i = 3; i >= 0; i--) {
+      Serial.print((datoOriginal >> i) & 1);
+    }
+    Serial.println();
+  }
+}
