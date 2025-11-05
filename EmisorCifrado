@@ -1,0 +1,25 @@
+// Arduino UNO - Emisor con cifrado XOR
+const byte clave = 7; // Clave de cifrado compartida (puedes cambiarla)
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  // 4 bits (pueden ser fijos o aleatorios)
+  byte bits[4] = {1, 0, 1, 1};
+  
+  // Combinar los bits en un solo número (4 bits)
+  byte valor = (bits[0] << 3) | (bits[1] << 2) | (bits[2] << 1) | bits[3];
+
+  // Cifrar con XOR
+  byte cifrado = valor ^ clave;
+
+  Serial.print("Enviando valor cifrado: ");
+  Serial.println(cifrado);
+  
+  // Enviar el dato cifrado al NANO
+  Serial.write(cifrado);
+  
+  delay(5000); // Espera 5 segundos antes de enviar el siguiente
+}
